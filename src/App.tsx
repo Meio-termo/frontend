@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AgentDrawer } from './components/AgentDrawer';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider } from './context/MarketplaceContext';
@@ -229,6 +230,7 @@ export function App() {
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <AgentDrawer />
         </BrowserRouter>
         </WalletProvider>
       </MarketplaceProvider>
