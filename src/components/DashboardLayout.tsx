@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   Award,
+  Bell,
   Briefcase,
   CreditCard,
   Gavel,
@@ -23,6 +24,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { notificationService } from '../services/notificationService';
 
 interface NavItem {
   to: string;
@@ -40,6 +42,7 @@ const BUYER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
   { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/support', label: 'Support', icon: LifeBuoy },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
@@ -55,6 +58,7 @@ const SELLER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
   { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/support', label: 'Support', icon: LifeBuoy },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
@@ -63,6 +67,22 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (!user || !user.role) return;
+    let active = true;
+    notificationService
+      .getNotifications(user.id, user.role)
+      .then((list) => {
+        if (active) {
+          setUnreadCount(list.filter((n) => !n.read).length);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [user]);
 
   const navItems = user?.role === 'seller' ? SELLER_NAV_ITEMS : BUYER_NAV_ITEMS;
 
@@ -117,7 +137,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 }
               >
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                <span>{item.label}</span>
+                <span className="flex-1">{item.label}</span>
+                {item.to === '/notifications' && unreadCount > 0 && (
+                  <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-semibold text-olive">
+                    {unreadCount}
+                  </span>
+                )}
               </NavLink>
             );
           })}

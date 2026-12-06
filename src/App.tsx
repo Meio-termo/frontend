@@ -21,6 +21,7 @@ import { MyDealsPage } from './pages/MyDealsPage';
 import { MyListingsPage } from './pages/MyListingsPage';
 import { MyTicketsPage } from './pages/MyTicketsPage';
 import { NegotiationsPage } from './pages/NegotiationsPage';
+import { NotificationsPage } from './pages/NotificationsPage';
 import { PlaceBidPage } from './pages/PlaceBidPage';
 import { PublicListingDetailPage } from './pages/PublicListingDetailPage';
 import { ReportProblemPage } from './pages/ReportProblemPage';
@@ -154,6 +155,14 @@ export function App() {
               element={
                 <ProtectedRoute requireRole>
                   <ReputationPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute requireRole>
+                  <NotificationsPage />
                 </ProtectedRoute>
               }
             />
