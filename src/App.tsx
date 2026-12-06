@@ -31,6 +31,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { TicketDetailPage } from './pages/TicketDetailPage';
 import { TransactionsPage } from './pages/TransactionsPage';
+import { UserProfilePage } from './pages/UserProfilePage';
 import { VerifyIdentityPage } from './pages/VerifyIdentityPage';
 import { WalletPage } from './pages/WalletPage';
 
@@ -44,6 +45,7 @@ export function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/explore" element={<ExplorePage />} />
             <Route path="/l/:id" element={<PublicListingDetailPage />} />
+            <Route path="/u/:addr" element={<UserProfilePage />} />
             <Route
               path="/l/:id/bid"
               element={
