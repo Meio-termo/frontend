@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider } from './context/MarketplaceContext';
 import { WalletProvider } from './context/WalletContext';
+import { AgentPermissionsPage } from './pages/AgentPermissionsPage';
 import { CreateListingPage } from './pages/CreateListingPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DealRoomPage } from './pages/DealRoomPage';
@@ -201,6 +202,14 @@ export function App() {
               element={
                 <ProtectedRoute requireRole>
                   <SettingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/settings/agent"
+              element={
+                <ProtectedRoute requireRole>
+                  <AgentPermissionsPage />
                 </ProtectedRoute>
               }
             />

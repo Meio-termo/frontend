@@ -105,14 +105,28 @@ export function AgentDrawer() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close Agent Panel"
-                className="rounded-lg p-1.5 text-sage hover:bg-cream hover:text-ink"
-              >
-                <X className="h-5 w-5" strokeWidth={1.5} />
-              </button>
+              <div className="flex items-center gap-2">
+                {user && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      navigate('/settings/agent');
+                    }}
+                    className="rounded-lg border border-beige bg-cream px-2.5 py-1 text-[11px] font-medium text-olive hover:border-sage-light"
+                  >
+                    Permissions
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close Agent Panel"
+                  className="rounded-lg p-1.5 text-sage hover:bg-cream hover:text-ink"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}

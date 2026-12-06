@@ -2,6 +2,8 @@ import type {
   AgentMessage,
   AgentProposal,
   AgentServiceInterface,
+  AgentSessionKeyServiceInterface,
+  AgentSessionPermission,
 } from '../types/agent';
 
 const delay = (ms = 350) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -111,3 +113,110 @@ class MockAgentService implements AgentServiceInterface {
 }
 
 export const agentService: AgentServiceInterface = new MockAgentService();
+
+const SESSION_KEYS_STORAGE = 'meio_termo_demo_agent_session_keys';
+
+function readSessionKeys(): Record<string, AgentSessionPermission> {
+  try {
+    const raw = localStorage.getItem(SESSION_KEYS_STORAGE);
+    return raw ? (JSON.parse(raw) as Record<string, AgentSessionPermission>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeSessionKeys(map: Record<string, AgentSessionPermission>): void {
+  localStorage.setItem(SESSION_KEYS_STORAGE, JSON.stringify(map));
+}
+
+/**
+ * Demo session-key service abstraction.
+ * Replace with ZeroDev session-key signing (I5) +
+ * POST /agent/session-keys and DELETE /agent/session-keys/:id (I9).
+ */
+class MockAgentSessionKeyService implements AgentSessionKeyServiceInterface {
+  async getPermission(userId: string): Promise<AgentSessionPermission> {
+    await delay(150);
+    const map = readSessionKeys();
+    const existing = map[userId];
+    if (!existing) {
+      return {
+        id: 'none',
+        userId,
+        contractLabel: 'DealEscrow (Demo Contract)',
+        allowedFunction: 'submitDeliverable',
+        status: 'Not Approved',
+        isSimulated: true,
+      };
+    }
+
+    if (
+      existing.status === 'Active' &&
+      existing.expiresAt &&
+      Date.now() > new Date(existing.expiresAt).getTime()
+    ) {
+      const expired: AgentSessionPermission = {
+        ...existing,
+        status: 'Expired',
+      };
+      map[userId] = expired;
+      writeSessionKeys(map);
+      return expired;
+    }
+
+    return existing;
+  }
+
+  async approvePermission(
+    userId: string,
+    expiryDays: number
+  ): Promise<AgentSessionPermission> {
+    await delay(250);
+    const clampedDays = Math.min(Math.max(expiryDays, 1), 7);
+    const now = new Date();
+    const expiresAt = new Date(
+      now.getTime() + clampedDays * 24 * 60 * 60 * 1000
+    );
+
+    const permission: AgentSessionPermission = {
+      id: `skey-demo-${Date.now()}`,
+      userId,
+      contractLabel: 'DealEscrow (Demo Contract)',
+      allowedFunction: 'submitDeliverable',
+      status: 'Active',
+      approvedAt: now.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      isSimulated: true,
+    };
+
+    const map = readSessionKeys();
+    map[userId] = permission;
+    writeSessionKeys(map);
+    return permission;
+  }
+
+  async revokePermission(
+    _id: string,
+    userId: string
+  ): Promise<AgentSessionPermission> {
+    await delay(200);
+    const map = readSessionKeys();
+    const existing = map[userId];
+    const revoked: AgentSessionPermission = {
+      ...(existing ?? {
+        id: `skey-demo-${Date.now()}`,
+        userId,
+        contractLabel: 'DealEscrow (Demo Contract)',
+        allowedFunction: 'submitDeliverable',
+        isSimulated: true,
+      }),
+      status: 'Revoked',
+    };
+    map[userId] = revoked;
+    writeSessionKeys(map);
+    return revoked;
+  }
+}
+
+export const agentSessionKeyService: AgentSessionKeyServiceInterface =
+  new MockAgentSessionKeyService();

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Bell,
   CheckCircle2,
   Info,
+  KeyRound,
   Lock,
   LogOut,
   User,
@@ -180,6 +181,32 @@ export function SettingsPage() {
             demo mode and will be enabled once connected to the backend
             authentication service.
           </p>
+        </div>
+
+        {/* Agent Permissions */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-beige bg-ivory p-6 shadow-xs sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <KeyRound
+              className="mt-0.5 h-5 w-5 shrink-0 text-olive"
+              strokeWidth={1.5}
+            />
+            <div>
+              <h2 className="text-base font-semibold text-ink">
+                Agent Permissions
+              </h2>
+              <p className="mt-0.5 text-xs text-sage">
+                Manage deliverable-only session key permissions for the
+                Meio-Termo Agent.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to="/settings/agent"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl border border-beige bg-cream px-4 py-2 text-xs font-semibold text-ink hover:border-sage-light"
+          >
+            Manage Permissions
+          </Link>
         </div>
 
         {/* Demo-Mode Disclosure & Sign Out */}
