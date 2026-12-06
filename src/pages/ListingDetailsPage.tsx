@@ -12,12 +12,15 @@ import { DashboardLayout } from '../components/DashboardLayout';
 import { EmptyState } from '../components/EmptyState';
 import { useAuth } from '../context/AuthContext';
 import { useMarketplace } from '../context/MarketplaceContext';
+import { dealService } from '../services/dealService';
 
 export function ListingDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const { getListingById } = useMarketplace();
   const [negotiationStarted, setNegotiationStarted] = useState(false);
+  const [createdDealId, setCreatedDealId] = useState<string | null>(null);
+  const [isStarting, setIsStarting] = useState(false);
 
   const listing = id ? getListingById(id) : undefined;
 
@@ -122,8 +125,15 @@ export function ListingDetailsPage() {
                     Negotiation request initiated
                   </p>
                   <p className="mt-0.5 text-xs text-sage">
-                    {listing.sellerName} has been notified in this demo. Full
-                    negotiation rooms will be available in the next phase.
+                    {listing.sellerName} has been notified in this demo.{' '}
+                    {createdDealId && (
+                      <Link
+                        to={`/dashboard/matching/${createdDealId}`}
+                        className="font-semibold text-olive underline"
+                      >
+                        View Matching Result
+                      </Link>
+                    )}
                   </p>
                 </div>
               </div>
@@ -133,15 +143,32 @@ export function ListingDetailsPage() {
               {user?.role === 'buyer' ? (
                 <button
                   type="button"
-                  onClick={() => setNegotiationStarted(true)}
-                  disabled={negotiationStarted}
+                  onClick={async () => {
+                    setIsStarting(true);
+                    try {
+                      const deal = await dealService.createNegotiationFromListing({
+                        title: listing.title,
+                        category: listing.category,
+                        buyerName: user.name,
+                        buyerEmail: user.email,
+                        sellerName: listing.sellerName,
+                      });
+                      setCreatedDealId(deal.id);
+                      setNegotiationStarted(true);
+                    } finally {
+                      setIsStarting(false);
+                    }
+                  }}
+                  disabled={negotiationStarted || isStarting}
                   className="inline-flex items-center gap-2 rounded-xl bg-olive px-6 py-3 text-sm font-semibold text-cream shadow-xs transition-colors hover:bg-olive-secondary disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Handshake className="h-4 w-4 text-gold" strokeWidth={1.5} />
                   <span>
-                    {negotiationStarted
-                      ? 'Negotiation Requested'
-                      : 'Start Negotiation'}
+                    {isStarting
+                      ? 'Starting...'
+                      : negotiationStarted
+                        ? 'Negotiation Requested'
+                        : 'Start Negotiation'}
                   </span>
                 </button>
               ) : (

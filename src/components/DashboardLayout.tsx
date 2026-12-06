@@ -2,25 +2,57 @@ import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
+  Award,
+  Briefcase,
   CreditCard,
+  Gavel,
   Handshake,
+  Inbox,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   Menu,
+  PackageCheck,
+  PlusSquare,
   Settings,
   ShieldCheck,
   Store,
   Wallet,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const NAV_ITEMS = [
+interface NavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  end?: boolean;
+}
+
+const BUYER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/dashboard/marketplace', label: 'Marketplace', icon: Store },
+  { to: '/dashboard/my-bids', label: 'My Bids', icon: Gavel },
   { to: '/dashboard/negotiations', label: 'My Negotiations', icon: Handshake },
+  { to: '/dashboard/deals', label: 'My Deals', icon: Briefcase },
   { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
   { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
+  { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
+  { to: '/dashboard/settings', label: 'Settings', icon: Settings },
+];
+
+const SELLER_NAV_ITEMS: NavItem[] = [
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/my-listings', label: 'My Listings', icon: ListChecks },
+  { to: '/dashboard/listings/new', label: 'Create Listing', icon: PlusSquare },
+  { to: '/dashboard/incoming-bids', label: 'Incoming Bids', icon: Inbox },
+  { to: '/dashboard/negotiations', label: 'My Negotiations', icon: Handshake },
+  { to: '/dashboard/deals', label: 'My Deals', icon: Briefcase },
+  { to: '/dashboard/deliverables', label: 'Deliverables', icon: PackageCheck },
+  { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
+  { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
+  { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -28,6 +60,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = user?.role === 'seller' ? SELLER_NAV_ITEMS : BUYER_NAV_ITEMS;
 
   const handleLogout = async () => {
     await logout();
@@ -63,7 +97,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </div>
 
         <nav className="mt-6 space-y-1">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -90,7 +124,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       <button
         type="button"
         onClick={handleLogout}
-        className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-olive-secondary/40 px-3.5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:border-gold/50 hover:text-cream"
+        className="mt-6 flex w-full items-center gap-3 rounded-xl border border-white/15 bg-olive-secondary/40 px-3.5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:border-gold/50 hover:text-cream"
       >
         <LogOut className="h-4 w-4 text-gold" strokeWidth={1.5} />
         <span>Sign out</span>

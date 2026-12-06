@@ -1,18 +1,27 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { CreditCard, Handshake, Settings } from 'lucide-react';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider } from './context/MarketplaceContext';
 import { WalletProvider } from './context/WalletContext';
 import { CreateListingPage } from './pages/CreateListingPage';
 import { DashboardPage } from './pages/DashboardPage';
-import { DashboardPlaceholderPage } from './pages/DashboardPlaceholderPage';
+import { DealRoomPage } from './pages/DealRoomPage';
+import { DeliverablesPage } from './pages/DeliverablesPage';
+import { IncomingBidsPage } from './pages/IncomingBidsPage';
 import { LandingPage } from './pages/LandingPage';
 import { ListingDetailsPage } from './pages/ListingDetailsPage';
 import { LoginPage } from './pages/LoginPage';
 import { MarketplacePage } from './pages/MarketplacePage';
+import { MatchingResultsPage } from './pages/MatchingResultsPage';
+import { MyBidsPage } from './pages/MyBidsPage';
+import { MyDealsPage } from './pages/MyDealsPage';
+import { MyListingsPage } from './pages/MyListingsPage';
+import { NegotiationsPage } from './pages/NegotiationsPage';
+import { ReputationPage } from './pages/ReputationPage';
 import { RoleSelectionPage } from './pages/RoleSelectionPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { SignUpPage } from './pages/SignUpPage';
+import { TransactionsPage } from './pages/TransactionsPage';
 import { WalletPage } from './pages/WalletPage';
 
 export function App() {
@@ -44,7 +53,7 @@ export function App() {
             <Route
               path="/dashboard/marketplace"
               element={
-                <ProtectedRoute requireRole>
+                <ProtectedRoute requireRole allowedRoles={['buyer']}>
                   <MarketplacePage />
                 </ProtectedRoute>
               }
@@ -52,15 +61,31 @@ export function App() {
             <Route
               path="/dashboard/marketplace/:id"
               element={
-                <ProtectedRoute requireRole>
+                <ProtectedRoute requireRole allowedRoles={['buyer']}>
                   <ListingDetailsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/my-bids"
+              element={
+                <ProtectedRoute requireRole allowedRoles={['buyer']}>
+                  <MyBidsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/my-listings"
+              element={
+                <ProtectedRoute requireRole allowedRoles={['seller']}>
+                  <MyListingsPage />
                 </ProtectedRoute>
               }
             />
             <Route
               path="/dashboard/listings/new"
               element={
-                <ProtectedRoute requireRole>
+                <ProtectedRoute requireRole allowedRoles={['seller']}>
                   <CreateListingPage />
                 </ProtectedRoute>
               }
@@ -68,8 +93,40 @@ export function App() {
             <Route
               path="/dashboard/listings/:id/edit"
               element={
-                <ProtectedRoute requireRole>
+                <ProtectedRoute requireRole allowedRoles={['seller']}>
                   <CreateListingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/incoming-bids"
+              element={
+                <ProtectedRoute requireRole allowedRoles={['seller']}>
+                  <IncomingBidsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/deliverables"
+              element={
+                <ProtectedRoute requireRole allowedRoles={['seller']}>
+                  <DeliverablesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/deals"
+              element={
+                <ProtectedRoute requireRole>
+                  <MyDealsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/reputation"
+              element={
+                <ProtectedRoute requireRole>
+                  <ReputationPage />
                 </ProtectedRoute>
               }
             />
@@ -77,11 +134,23 @@ export function App() {
               path="/dashboard/negotiations"
               element={
                 <ProtectedRoute requireRole>
-                  <DashboardPlaceholderPage
-                    title="My Negotiations"
-                    description="Review active terms, milestones, and counterparty proposals."
-                    icon={Handshake}
-                  />
+                  <NegotiationsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/matching/:id"
+              element={
+                <ProtectedRoute requireRole>
+                  <MatchingResultsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/deal-room/:id"
+              element={
+                <ProtectedRoute requireRole>
+                  <DealRoomPage />
                 </ProtectedRoute>
               }
             />
@@ -89,11 +158,7 @@ export function App() {
               path="/dashboard/transactions"
               element={
                 <ProtectedRoute requireRole>
-                  <DashboardPlaceholderPage
-                    title="Transactions"
-                    description="Track settlement history, invoices, and payment statuses."
-                    icon={CreditCard}
-                  />
+                  <TransactionsPage />
                 </ProtectedRoute>
               }
             />
@@ -109,11 +174,7 @@ export function App() {
               path="/dashboard/settings"
               element={
                 <ProtectedRoute requireRole>
-                  <DashboardPlaceholderPage
-                    title="Settings"
-                    description="Manage your account preferences, notifications, and profile."
-                    icon={Settings}
-                  />
+                  <SettingsPage />
                 </ProtectedRoute>
               }
             />
