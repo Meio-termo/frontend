@@ -176,6 +176,13 @@ export function ListingDetailsPage() {
                   Switch to a Buyer role to initiate negotiations on listings.
                 </p>
               )}
+
+              <Link
+                to={`/support/new?type=listing&id=${listing.id}&title=${encodeURIComponent(listing.title)}`}
+                className="text-xs font-medium text-sage underline hover:text-olive"
+              >
+                Report this listing
+              </Link>
             </div>
           </div>
         </div>

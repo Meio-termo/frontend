@@ -17,13 +17,16 @@ import { MatchingResultsPage } from './pages/MatchingResultsPage';
 import { MyBidsPage } from './pages/MyBidsPage';
 import { MyDealsPage } from './pages/MyDealsPage';
 import { MyListingsPage } from './pages/MyListingsPage';
+import { MyTicketsPage } from './pages/MyTicketsPage';
 import { NegotiationsPage } from './pages/NegotiationsPage';
 import { PlaceBidPage } from './pages/PlaceBidPage';
 import { PublicListingDetailPage } from './pages/PublicListingDetailPage';
+import { ReportProblemPage } from './pages/ReportProblemPage';
 import { ReputationPage } from './pages/ReputationPage';
 import { RoleSelectionPage } from './pages/RoleSelectionPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SignUpPage } from './pages/SignUpPage';
+import { TicketDetailPage } from './pages/TicketDetailPage';
 import { TransactionsPage } from './pages/TransactionsPage';
 import { VerifyIdentityPage } from './pages/VerifyIdentityPage';
 import { WalletPage } from './pages/WalletPage';
@@ -197,6 +200,30 @@ export function App() {
               element={
                 <ProtectedRoute requireRole>
                   <SettingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/support"
+              element={
+                <ProtectedRoute requireRole>
+                  <MyTicketsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/support/new"
+              element={
+                <ProtectedRoute requireRole>
+                  <ReportProblemPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/support/:id"
+              element={
+                <ProtectedRoute requireRole>
+                  <TicketDetailPage />
                 </ProtectedRoute>
               }
             />

@@ -9,6 +9,7 @@ import {
   Handshake,
   Inbox,
   LayoutDashboard,
+  LifeBuoy,
   ListChecks,
   LogOut,
   Menu,
@@ -39,6 +40,7 @@ const BUYER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
   { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
+  { to: '/support', label: 'Support', icon: LifeBuoy },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -53,6 +55,7 @@ const SELLER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/wallet', label: 'Wallet', icon: Wallet },
   { to: '/dashboard/transactions', label: 'Transactions', icon: CreditCard },
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
+  { to: '/support', label: 'Support', icon: LifeBuoy },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 

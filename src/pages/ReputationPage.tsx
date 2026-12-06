@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { Award, CheckCircle2, Clock, Star } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { EmptyState } from '../components/EmptyState';
@@ -152,18 +153,27 @@ export function ReputationPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="rounded-2xl border border-beige bg-ivory p-6 shadow-xs">
-          <p className="text-xs font-medium tracking-widest text-olive uppercase">
-            Simulated Reputation Attestations (Demo)
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
-            {isBuyer ? 'Seller Reputation & Reviews' : 'Buyer Reputation & Reviews'}
-          </h1>
-          <p className="mt-1 text-sm text-sage">
-            {isBuyer
-              ? 'Review completed seller deliveries and inspect verified counterparty metrics.'
-              : 'Review completed buyer settlements and inspect counterparty reliability.'}
-          </p>
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-beige bg-ivory p-6 shadow-xs sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-medium tracking-widest text-olive uppercase">
+              Simulated Reputation Attestations (Demo)
+            </p>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+              {isBuyer ? 'Seller Reputation & Reviews' : 'Buyer Reputation & Reviews'}
+            </h1>
+            <p className="mt-1 text-sm text-sage">
+              {isBuyer
+                ? 'Review completed seller deliveries and inspect verified counterparty metrics.'
+                : 'Review completed buyer settlements and inspect counterparty reliability.'}
+            </p>
+          </div>
+
+          <Link
+            to={`/support/new?type=profile&id=${encodeURIComponent(user?.id ?? '')}&title=${encodeURIComponent(user?.name ?? 'Profile')}`}
+            className="text-xs font-medium text-sage underline hover:text-olive"
+          >
+            Report a problem
+          </Link>
         </div>
 
         {/* Overview Metrics */}

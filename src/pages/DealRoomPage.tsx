@@ -151,6 +151,12 @@ export function DealRoomPage() {
                 <Calendar className="h-3.5 w-3.5 text-olive" strokeWidth={1.5} />
                 Due {deal.deliveryDeadline}
               </span>
+              <Link
+                to={`/support/new?type=deal&id=${deal.id}&title=${encodeURIComponent(deal.title)}`}
+                className="text-xs font-medium text-sage underline hover:text-olive"
+              >
+                Report a problem
+              </Link>
             </div>
           </div>
 
