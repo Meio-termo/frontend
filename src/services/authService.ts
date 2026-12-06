@@ -113,6 +113,21 @@ class MockAuthService implements AuthServiceInterface {
     return sessionUser;
   }
 
+  async verifyIdentity(userId: string): Promise<User> {
+    await delay(300);
+    const users = this.readUsers();
+    const index = users.findIndex((u) => u.id === userId);
+    if (index === -1) {
+      throw new Error('User session not found.');
+    }
+    const updated: StoredUser = { ...users[index], isVerified: true };
+    users[index] = updated;
+    this.writeUsers(users);
+    const sessionUser = this.sanitizeUser(updated);
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
+    return sessionUser;
+  }
+
   async requestPasswordReset(email: string): Promise<void> {
     await delay(300);
     if (!email.trim()) {

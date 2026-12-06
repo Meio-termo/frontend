@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   role: UserRole | null;
+  isVerified?: boolean;
   createdAt: string;
 }
 
@@ -25,5 +26,6 @@ export interface AuthServiceInterface {
   login(payload: LoginPayload): Promise<User>;
   logout(): Promise<void>;
   selectRole(userId: string, role: UserRole): Promise<User>;
+  verifyIdentity(userId: string): Promise<User>;
   requestPasswordReset(email: string): Promise<void>;
 }

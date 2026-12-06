@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Clock,
@@ -10,6 +10,10 @@ import {
 } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { EmptyState } from '../components/EmptyState';
+import {
+  SecretPriceInput,
+  createDemoSealedHandle,
+} from '../components/SecretPriceInput';
 import { useAuth } from '../context/AuthContext';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { LISTING_CATEGORIES } from '../data/marketplaceDemoData';
@@ -41,10 +45,23 @@ export function CreateListingPage() {
   const [status, setStatus] = useState<ListingStatus>(
     existing?.status ?? 'Active'
   );
+  const [biddingWindow, setBiddingWindow] = useState<'12h' | '24h' | '48h'>('24h');
+  const [valueBand, setValueBand] = useState('US$ 500 – US$ 2,500');
+  const [secretMinimum, setSecretMinimum] = useState('');
   const [images, setImages] = useState<string[]>(existing?.images ?? []);
   const [imageUrlInput, setImageUrlInput] = useState('');
   const [errors, setErrors] = useState<ListingFormErrors>({});
   const [isPreview, setIsPreview] = useState(false);
+
+  if (user && !user.isVerified) {
+    return (
+      <Navigate
+        to="/verify"
+        state={{ from: '/dashboard/listings/new' }}
+        replace
+      />
+    );
+  }
 
   if (user?.role !== 'seller') {
     return (
@@ -110,6 +127,12 @@ export function CreateListingPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    // Seal secret minimum in memory only and clear immediately (never stored in localStorage)
+    if (secretMinimum) {
+      createDemoSealedHandle();
+      setSecretMinimum('');
+    }
 
     if (isEditing && existing) {
       updateListing(existing.id, {
@@ -293,6 +316,52 @@ export function CreateListingPage() {
                     <option value="Paused">Paused</option>
                   </select>
                 </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-medium text-ink">
+                    Bidding Window
+                  </label>
+                  <select
+                    value={biddingWindow}
+                    onChange={(e) =>
+                      setBiddingWindow(e.target.value as '12h' | '24h' | '48h')
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-beige bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-olive focus:outline-none"
+                  >
+                    <option value="12h">12 hours</option>
+                    <option value="24h">24 hours</option>
+                    <option value="48h">48 hours</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ink">
+                    Value Band
+                  </label>
+                  <select
+                    value={valueBand}
+                    onChange={(e) => setValueBand(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-beige bg-cream px-3.5 py-2.5 text-sm text-ink focus:border-olive focus:outline-none"
+                  >
+                    <option value="Up to US$ 500">Up to US$ 500</option>
+                    <option value="US$ 500 – US$ 2,500">
+                      US$ 500 – US$ 2,500
+                    </option>
+                    <option value="US$ 2,500 – US$ 10,000">
+                      US$ 2,500 – US$ 10,000
+                    </option>
+                    <option value="US$ 10,000+">US$ 10,000+</option>
+                  </select>
+                </div>
+
+                <SecretPriceInput
+                  id="seller-secret-min"
+                  label="Secret Minimum Price"
+                  value={secretMinimum}
+                  onChange={setSecretMinimum}
+                />
               </div>
 
               <div>

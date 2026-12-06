@@ -18,6 +18,7 @@ interface AuthContextValue {
   login: (payload: LoginPayload) => Promise<User>;
   logout: () => Promise<void>;
   selectRole: (role: UserRole) => Promise<User>;
+  verifyIdentity: () => Promise<User>;
   requestPasswordReset: (email: string) => Promise<void>;
 }
 
@@ -72,6 +73,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user]
   );
 
+  const verifyIdentity = useCallback(async () => {
+    if (!user) {
+      throw new Error('You must be signed in to verify identity.');
+    }
+    const updated = await authService.verifyIdentity(user.id);
+    setUser(updated);
+    return updated;
+  }, [user]);
+
   const requestPasswordReset = useCallback(async (email: string) => {
     await authService.requestPasswordReset(email);
   }, []);
@@ -85,9 +95,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       logout,
       selectRole,
+      verifyIdentity,
       requestPasswordReset,
     }),
-    [user, isLoading, signUp, login, logout, selectRole, requestPasswordReset]
+    [user, isLoading, signUp, login, logout, selectRole, verifyIdentity, requestPasswordReset]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

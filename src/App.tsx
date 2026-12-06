@@ -7,6 +7,7 @@ import { CreateListingPage } from './pages/CreateListingPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DealRoomPage } from './pages/DealRoomPage';
 import { DeliverablesPage } from './pages/DeliverablesPage';
+import { ExplorePage } from './pages/ExplorePage';
 import { IncomingBidsPage } from './pages/IncomingBidsPage';
 import { LandingPage } from './pages/LandingPage';
 import { ListingDetailsPage } from './pages/ListingDetailsPage';
@@ -17,11 +18,14 @@ import { MyBidsPage } from './pages/MyBidsPage';
 import { MyDealsPage } from './pages/MyDealsPage';
 import { MyListingsPage } from './pages/MyListingsPage';
 import { NegotiationsPage } from './pages/NegotiationsPage';
+import { PlaceBidPage } from './pages/PlaceBidPage';
+import { PublicListingDetailPage } from './pages/PublicListingDetailPage';
 import { ReputationPage } from './pages/ReputationPage';
 import { RoleSelectionPage } from './pages/RoleSelectionPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { TransactionsPage } from './pages/TransactionsPage';
+import { VerifyIdentityPage } from './pages/VerifyIdentityPage';
 import { WalletPage } from './pages/WalletPage';
 
 export function App() {
@@ -32,6 +36,24 @@ export function App() {
           <BrowserRouter>
           <Routes>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/l/:id" element={<PublicListingDetailPage />} />
+            <Route
+              path="/l/:id/bid"
+              element={
+                <ProtectedRoute requireRole allowedRoles={['buyer']}>
+                  <PlaceBidPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/verify"
+              element={
+                <ProtectedRoute requireRole>
+                  <VerifyIdentityPage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route

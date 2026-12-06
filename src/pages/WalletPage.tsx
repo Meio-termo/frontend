@@ -200,32 +200,71 @@ export function WalletPage() {
 
             {flowStep === 'input' && (
               <form onSubmit={handleReview} className="space-y-4">
-                <div>
-                  <div className="flex items-center justify-between">
+                {activeAction === 'topup' ? (
+                  <div>
                     <label className="block text-xs font-medium text-ink">
-                      Amount (USDG)
+                      Select Fixed Top-up Amount (USDG)
                     </label>
-                    {activeAction === 'withdraw' && (
-                      <span className="text-xs text-sage">
-                        Available: {formatUSDG(balances.available)}
-                      </span>
+                    <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                      {[50, 100, 200, 500].map((preset) => {
+                        const selected = Number(amountInput) === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => {
+                              setAmountInput(String(preset));
+                              setAmountError(null);
+                            }}
+                            className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                              selected
+                                ? 'border-olive bg-olive text-cream'
+                                : 'border-beige bg-cream text-ink hover:border-sage-light'
+                            }`}
+                          >
+                            {preset} USDG
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {amountError && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        {amountError}
+                      </p>
                     )}
                   </div>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    placeholder="e.g. 1000"
-                    value={amountInput}
-                    onChange={(e) => setAmountInput(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-beige bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-sage/70 focus:border-olive focus:outline-none"
-                  />
-                  {amountError && (
-                    <p className="mt-1.5 text-xs font-medium text-rose-600">
-                      {amountError}
-                    </p>
-                  )}
-                </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="rounded-xl border border-gold/60 bg-cream p-3 text-xs text-ink">
+                      <strong>Privacy tip:</strong> Withdrawing an exact amount
+                      right after a deal can reveal your price.
+                    </div>
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label className="block text-xs font-medium text-ink">
+                          Amount (USDG)
+                        </label>
+                        <span className="text-xs text-sage">
+                          Available: {formatUSDG(balances.available)}
+                        </span>
+                      </div>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        placeholder="e.g. 1000"
+                        value={amountInput}
+                        onChange={(e) => setAmountInput(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-beige bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-sage/70 focus:border-olive focus:outline-none"
+                      />
+                      {amountError && (
+                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                          {amountError}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex justify-end gap-2">
                   <button
