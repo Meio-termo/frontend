@@ -10,6 +10,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { DealRoomPage } from './pages/DealRoomPage';
 import { DeliverablesPage } from './pages/DeliverablesPage';
 import { ExplorePage } from './pages/ExplorePage';
+import { HelpPage } from './pages/HelpPage';
 import { IncomingBidsPage } from './pages/IncomingBidsPage';
 import { LandingPage } from './pages/LandingPage';
 import { ListingDetailsPage } from './pages/ListingDetailsPage';
@@ -44,6 +45,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/help" element={<HelpPage />} />
             <Route path="/l/:id" element={<PublicListingDetailPage />} />
             <Route path="/u/:addr" element={<UserProfilePage />} />
             <Route

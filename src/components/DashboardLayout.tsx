@@ -8,6 +8,7 @@ import {
   CreditCard,
   Gavel,
   Handshake,
+  HelpCircle,
   Inbox,
   LayoutDashboard,
   LifeBuoy,
@@ -44,6 +45,7 @@ const BUYER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
   { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/support', label: 'Support', icon: LifeBuoy },
+  { to: '/help', label: 'Help', icon: HelpCircle },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -60,6 +62,7 @@ const SELLER_NAV_ITEMS: NavItem[] = [
   { to: '/dashboard/reputation', label: 'Reputation', icon: Award },
   { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/support', label: 'Support', icon: LifeBuoy },
+  { to: '/help', label: 'Help', icon: HelpCircle },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
