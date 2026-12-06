@@ -24,6 +24,18 @@ export function Navbar() {
         </Link>
 
         <nav className="flex items-center gap-3">
+          <Link
+            to="/explore"
+            className="hidden rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-ivory sm:inline-block"
+          >
+            Explore
+          </Link>
+          <Link
+            to="/metrics"
+            className="hidden rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-ivory sm:inline-block"
+          >
+            Metrics
+          </Link>
           {isAuthenticated ? (
             <>
               <Link

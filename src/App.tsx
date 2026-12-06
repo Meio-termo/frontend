@@ -25,6 +25,7 @@ import { NegotiationsPage } from './pages/NegotiationsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { PlaceBidPage } from './pages/PlaceBidPage';
 import { PublicListingDetailPage } from './pages/PublicListingDetailPage';
+import { PublicMetricsPage } from './pages/PublicMetricsPage';
 import { ReportProblemPage } from './pages/ReportProblemPage';
 import { ReputationPage } from './pages/ReputationPage';
 import { RoleSelectionPage } from './pages/RoleSelectionPage';
@@ -45,6 +46,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/metrics" element={<PublicMetricsPage />} />
             <Route path="/help" element={<HelpPage />} />
             <Route path="/l/:id" element={<PublicListingDetailPage />} />
             <Route path="/u/:addr" element={<UserProfilePage />} />
